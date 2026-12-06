@@ -95,6 +95,7 @@ DS514/515 Final Project: Predicting online shopper purchasing intention using Li
 | **Logistic Regression (Default L2)** | `penalty='l2', C=1.0` | 0.4188 | 0.7547 | 0.5387 | 160 | 222 |
 | **Lasso Linear Model (L1)** | `penalty='l1', C=1.0` | 0.4188 | 0.7547 | 0.5387 | 160 | 222 |
 | **Best GridSearch Model (Balanced)** | `penalty='l1', C=0.01, class_weight='balanced'` | **0.8089** | 0.5469 | **0.6526** | **309** | **73** |
+
 ![Model Comparison](Model_comparison.png)
 
 * **การเปรียบเทียบผลลัพธ์:** โมเดลพื้นฐานทั้งแบบ Ridge (`L2`) และ Lasso (`L1`) เมื่อไม่ปรับสมดุลคลาสจะได้ค่า `Recall` เพียง `0.4188` (ปล่อยลูกค้าที่จะซื้อหลุดมือไปถึง 222 ราย) แต่เมื่อใช้โมเดลที่จูนผ่าน `GridSearchCV` (`penalty='l1', C=0.01, class_weight='balanced'`) ค่า **`Recall` พุ่งสูงขึ้นเป็น `0.8089`** (ดักจับกลุ่มลูกค้าที่จะซื้อได้เพิ่มเป็น 309 ราย ลด FN เหลือเพียง 73 ราย) และทำคะแนน **`F1-Score` สูงสุดที่ `0.6526`** บรรลุตามวัตถุประสงค์ที่ตั้งไว้
