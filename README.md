@@ -56,6 +56,8 @@ DS514/515 Final Project: Predicting online shopper purchasing intention using Li
 ---
 
 ## 5. การวิเคราะห์ข้อมูลเชิงสำรวจ (EDA)
+![Target Distribution](Label_Distribution.png)
+![EDA Additional Plots](EDA_additional_plots.png)
 จากการสำรวจข้อมูลผ่านกราฟ 3 มุมมองหลัก พบข้อค้นพบสำคัญที่นำไปใช้กำหนดแนวทางการสร้างโมเดล ดังนี้:
 1. **Target Distribution (`label_distribution.png`):** พบปัญหาความไม่สมดุลของข้อมูล (**Imbalanced Data**) โดยกลุ่มผู้ซื้อสินค้ามีเพียง **15.63%** (1,908 ราย) เทียบกับผู้ไม่ซื้อ **84.37%** (10,297 ราย) ทำให้ไม่สามารถใช้ค่า `Accuracy` เป็นตัววัดหลักได้
 2. **Purchase Rate by Month (`eda_additional_plots.png`):** อัตราการซื้อสินค้ามีความผันผวนตามฤดูกาลชัดเจน โดยเฉพาะเดือนพฤศจิกายน (`Nov`) ที่มีสัดส่วนการซื้อสูงที่สุด สะท้อนว่าตัวแปรเชิงกลุ่ม (`Categorical`) มีผลต่อการตัดสินใจซื้อ
@@ -93,6 +95,7 @@ DS514/515 Final Project: Predicting online shopper purchasing intention using Li
 | **Logistic Regression (Default L2)** | `penalty='l2', C=1.0` | 0.4188 | 0.7547 | 0.5387 | 160 | 222 |
 | **Lasso Linear Model (L1)** | `penalty='l1', C=1.0` | 0.4188 | 0.7547 | 0.5387 | 160 | 222 |
 | **Best GridSearch Model (Balanced)** | `penalty='l1', C=0.01, class_weight='balanced'` | **0.8089** | 0.5469 | **0.6526** | **309** | **73** |
+![Model Comparison](Model_comparison.png)
 
 * **การเปรียบเทียบผลลัพธ์:** โมเดลพื้นฐานทั้งแบบ Ridge (`L2`) และ Lasso (`L1`) เมื่อไม่ปรับสมดุลคลาสจะได้ค่า `Recall` เพียง `0.4188` (ปล่อยลูกค้าที่จะซื้อหลุดมือไปถึง 222 ราย) แต่เมื่อใช้โมเดลที่จูนผ่าน `GridSearchCV` (`penalty='l1', C=0.01, class_weight='balanced'`) ค่า **`Recall` พุ่งสูงขึ้นเป็น `0.8089`** (ดักจับกลุ่มลูกค้าที่จะซื้อได้เพิ่มเป็น 309 ราย ลด FN เหลือเพียง 73 ราย) และทำคะแนน **`F1-Score` สูงสุดที่ `0.6526`** บรรลุตามวัตถุประสงค์ที่ตั้งไว้
 
