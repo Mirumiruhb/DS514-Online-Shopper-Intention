@@ -1,5 +1,3 @@
-# DS514-Online-Shopper-Intention
-DS514/515 Final Project: Predicting online shopper purchasing intention using Linear Models (Ridge/Lasso), GridSearchCV, Data Leakage prevention, and Imbalanced Data handling.
 # Online Shopper Intention Prediction
 โครงการวิเคราะห์ข้อมูลเชิงสำรวจและการสร้างโมเดล Machine Learning เพื่อทำนายโอกาสการตัดสินใจซื้อสินค้าออนไลน์ (รายวิชา DS514/515)
 
